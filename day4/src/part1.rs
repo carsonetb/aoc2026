@@ -47,11 +47,7 @@ pub fn part1() {
         .collect::<Vec<_>>();
 
     let mut out = 0;
-    let mut i = 0;
-    let length = codes.len();
     for code in codes {
-        i += 1;
-
         let mut num = 0;
 
         loop {
