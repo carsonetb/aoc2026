@@ -26,19 +26,31 @@ pub fn part2() {
 
         // println!("{}", (chars_index as f32 / pattern_start as f32) * 100.0);
 
-        if chars_index * 2 > pattern_start + pattern_length {
+        if chars_index == pattern_start * 2 {
             break;
         }
         chars_index += 1;
     }
 
-    let pattern = &password[pattern_start..=pattern_start + pattern_length];
+    let pattern = password[pattern_start..=pattern_start + pattern_length]
+        .iter()
+        .rev()
+        .cloned()
+        .collect::<Vec<_>>();
     dbg!(pattern.len());
-    dbg!(pattern.iter().collect::<String>().find("edebcaac").unwrap());
+    dbg!(password.len());
+    let x = dbg!(
+        pattern
+            .iter()
+            .collect::<String>()
+            .rfind("edebcaac")
+            .unwrap()
+    );
+    dbg!((pattern.len() - x));
 
     println!(
         "{}",
-        pattern[billionth + start - 1..billionth + start + length - 1]
+        pattern[dbg!((billionth + start - 1..billionth + start + length - 1))]
             .iter()
             .collect::<String>()
     );
